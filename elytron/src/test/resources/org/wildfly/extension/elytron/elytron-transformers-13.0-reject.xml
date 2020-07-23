@@ -47,6 +47,9 @@
                 <sni-mapping host="[^.]*\.example\.com" ssl-context="server"/>
             </server-ssl-sni-context>
         </server-ssl-sni-contexts>
+        <dynamic-client-ssl-contexts>
+            <dynamic-client-ssl-context name="TestDynamicClientSSLContext" authentication-context="testAC"/>
+        </dynamic-client-ssl-contexts>
     </tls>
     <credential-stores>
         <credential-store name="store1" location="path/to/store_file" >
@@ -72,4 +75,7 @@
             <credential-reference store="store1" alias="Elytron"/>
         </dir-context>
     </dir-contexts>
+    <authentication-client>
+        <authentication-context name="testAC"/>
+    </authentication-client>
 </subsystem>

@@ -22,5 +22,12 @@
                 <certificate-revocation-lists/>
             </trust-manager>
         </trust-managers>
+        <dynamic-client-ssl-contexts>
+            <dynamic-client-ssl-context name="TestDynamicClientSSLContext" authentication-context="testAC"/>
+        </dynamic-client-ssl-contexts>
     </tls>
+    <authentication-client>
+        <authentication-context name="testAC"/>
+    </authentication-client>
+
 </subsystem>
