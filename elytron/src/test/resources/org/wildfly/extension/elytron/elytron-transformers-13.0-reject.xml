@@ -5,5 +5,13 @@
  -->
 
 <subsystem xmlns="urn:wildfly:elytron:14.0">
+    <authentication-client>
+        <authentication-context name="testAC"/>
 
+    </authentication-client>
+    <tls>
+        <dynamic-client-ssl-contexts>
+            <dynamic-client-ssl-context name="TestDynamicClientSSLContext" authentication-context="testAC"/>
+        </dynamic-client-ssl-contexts>
+    </tls>
 </subsystem>

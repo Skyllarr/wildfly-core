@@ -9,6 +9,7 @@
                                       forwarding-mode="authorization">
             <credential-reference store="store1" clear-text="supersecret!"/>
         </authentication-configuration>
+        <authentication-context name="testAC"/>
     </authentication-client>
     <credential-stores>
         <credential-store name="store1" location="path/to/store_file" >
