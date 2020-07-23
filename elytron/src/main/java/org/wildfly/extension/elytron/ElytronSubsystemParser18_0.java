@@ -28,5 +28,9 @@ public class ElytronSubsystemParser18_0 extends ElytronSubsystemParser17_0 {
     PersistentResourceXMLDescription getRealmParser() {
         return new RealmParser().realmParser_18;
     }
+
+    PersistentResourceXMLDescription getTlsParser() {
+        return new TlsParser().tlsParser_14_0;
+    }
 }
 

@@ -8,6 +8,9 @@ package org.wildfly.extension.elytron;
 import static org.jboss.as.model.test.FailedOperationTransformationConfig.REJECTED_RESOURCE;
 import static org.jboss.as.model.test.ModelTestControllerVersion.EAP_7_4_0;
 import static org.junit.Assert.assertTrue;
+
+import static org.wildfly.extension.elytron.ElytronDescriptionConstants.DYNAMIC_CLIENT_SSL_CONTEXT;
+import static org.wildfly.extension.elytron.ElytronDescriptionConstants.DYNAMIC_CLIENT_SSL_CONTEXTS;
 import static org.wildfly.extension.elytron.ElytronDescriptionConstants.TRUST_MANAGER;
 
 import java.io.IOException;
@@ -88,6 +91,14 @@ public class SubsystemTransformerTestCase extends AbstractElytronSubsystemBaseTe
                     new FailedOperationTransformationConfig.NewAttributesConfig(AuditResourceDefinitions.ENCODING))
                 .addFailedAttribute(SUBSYSTEM_ADDRESS.append(PathElement.pathElement(ElytronDescriptionConstants.SIZE_ROTATING_FILE_AUDIT_LOG)),
                     new FailedOperationTransformationConfig.NewAttributesConfig(AuditResourceDefinitions.ENCODING))
+                .addFailedAttribute(SUBSYSTEM_ADDRESS.append(PathElement.pathElement(DYNAMIC_CLIENT_SSL_CONTEXT, "TestDynamicClientSSLContext")),
+                        FailedOperationTransformationConfig.REJECTED_RESOURCE)
+//                .addFailedAttribute(SUBSYSTEM_ADDRESS.append(PathElement.pathElement(AUTHENTICATION_CLIENT)),
+//                        FailedOperationTransformationConfig.REJECTED_RESOURCE)
+//              .addFailedAttribute(SUBSYSTEM_ADDRESS.append(PathElement.pathElement(AUTHENTICATION_CONTEXT, "testAC")),
+//                        FailedOperationTransformationConfig.REJECTED_RESOURCE)
+                .addFailedAttribute(SUBSYSTEM_ADDRESS.append(PathElement.pathElement(DYNAMIC_CLIENT_SSL_CONTEXTS)),
+                        FailedOperationTransformationConfig.REJECTED_RESOURCE)
         );
     }
 
