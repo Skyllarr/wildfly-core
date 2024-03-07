@@ -7,9 +7,11 @@ package org.wildfly.extension.elytron;
 
 import static org.jboss.as.controller.descriptions.ModelDescriptionConstants.SUBSYSTEM;
 
+import java.util.EnumSet;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.net.ssl.SSLContext;
 
+import org.jboss.as.controller.PersistentResourceXMLDescriptionWriter;
 import org.jboss.as.controller.extension.ExpressionResolverExtension;
 import org.jboss.as.controller.Extension;
 import org.jboss.as.controller.ExtensionContext;
@@ -60,8 +62,9 @@ public class ElytronExtension implements Extension {
     static final String NAMESPACE_16_0 = "urn:wildfly:elytron:16.0";
     static final String NAMESPACE_17_0 = "urn:wildfly:elytron:17.0";
     static final String NAMESPACE_18_0 = "urn:wildfly:elytron:18.0";
+    static final String NAMESPACE_COMMUNITY_18_0 = "urn:wildfly:elytron:community:18.0";
 
-    static final String CURRENT_NAMESPACE = NAMESPACE_18_0;
+    static final String CURRENT_NAMESPACE = NAMESPACE_COMMUNITY_18_0;
 
     /**
      * The name of our subsystem within the model.
@@ -145,6 +148,7 @@ public class ElytronExtension implements Extension {
         context.setSubsystemXmlMapping(SUBSYSTEM_NAME, NAMESPACE_16_0, () -> new ElytronSubsystemParser16_0());
         context.setSubsystemXmlMapping(SUBSYSTEM_NAME, NAMESPACE_17_0, () -> new ElytronSubsystemParser17_0());
         context.setSubsystemXmlMapping(SUBSYSTEM_NAME, NAMESPACE_18_0, () -> new ElytronSubsystemParser18_0());
+        context.setSubsystemXmlMapping(SUBSYSTEM_NAME, NAMESPACE_COMMUNITY_18_0, () -> new ElytronSubsystemParserCommunity18_0());
     }
 
     @Override
@@ -157,7 +161,7 @@ public class ElytronExtension implements Extension {
         AtomicReference<ExpressionResolverExtension> resolverRef = new AtomicReference<>();
         final ManagementResourceRegistration registration = subsystemRegistration.registerSubsystemModel(new ElytronDefinition(resolverRef));
         registration.registerOperationHandler(GenericSubsystemDescribeHandler.DEFINITION, GenericSubsystemDescribeHandler.INSTANCE);
-        subsystemRegistration.registerXMLElementWriter(() -> new ElytronSubsystemParser18_0());
+        subsystemRegistration.registerXMLElementWriter(new PersistentResourceXMLDescriptionWriter(ElytronSubsystemSchema.CURRENT.get(context.getStability())));
 
         context.registerExpressionResolverExtension(resolverRef::get, ExpressionResolverResourceDefinition.INITIAL_PATTERN, false);
     }
